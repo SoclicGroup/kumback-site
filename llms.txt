@@ -1,0 +1,51 @@
+# Kumback
+
+> Kumback est la carte de fidélité digitale des commerces suisses : une carte à tampons dans Apple Wallet et Google Wallet, qui remplace la carte en carton. Elle est faite à Genève par Soclic Group Sàrl (CHE-430.016.769).
+
+- Ouverture : l’application ouvre bientôt. Le site et la carte de démonstration sont déjà là.
+- Prix : CHF 29 par mois sans engagement, CHF 228 pour 1 an, CHF 456 pour 2 ans avec le kit de démarrage offert. 30 jours d’essai gratuits, sans carte bancaire. Clients, tampons et messages illimités, aucune commission sur les ventes.
+- Pour les clients : rien à installer. Ils scannent un QR code et écrivent leur prénom ; la carte est dans leur téléphone.
+- Pour le commerce : un téléphone, une tablette ou un ordinateur suffit. Pas besoin de changer de caisse, et la caisse tamponne aussi sans internet.
+- Données : en Suisse, à Zurich. Elles appartiennent au commerce, qui les exporte quand il veut.
+- Langues : le site et l’application en français, allemand, italien et anglais ; les cartes des clients aussi en portugais, espagnol et albanais.
+- Où : dans toute la Suisse. Installation sur place à Genève et à Lausanne.
+- Contact : contact@kumback.ch, WhatsApp +41 76 455 56 55.
+
+## L’essentiel
+
+- [Kumback, en bref : qui, quoi, combien](https://kumback.ch/a-propos/): Kumback est la carte de fidélité digitale des commerces suisses, faite à Genève par Soclic Group Sàrl. Prix, langues, données, contact : tous les faits.
+- [Les 36 fonctions de la carte de fidélité digitale](https://kumback.ch/fonctions/): Les 36 fonctions de la carte de fidélité Kumback : tampons, relances, cadeaux, affiches, écran de comptoir, bilans. Toutes comprises, dès CHF 19 par mois.
+- [Créer sa carte de fidélité digitale en ligne](https://kumback.ch/creer-carte-de-fidelite/): Tapez le nom de votre commerce, choisissez les couleurs, le tampon et l’écriture : la carte se dessine en direct. Sans compte, puis 30 jours d’essai gratuits.
+- [Carte de quartier pour associations de commerçants](https://kumback.ch/carte-de-quartier/): Une seule carte de fidélité pour toute la rue : chaque commerce tamponne, le client choisit où prendre son cadeau. Dix commerces : CHF 109 par mois.
+- [Devenir partenaire](https://kumback.ch/partenaires/): Vous connaissez des commerçants ? Montrez-leur leur carte de fidélité et touchez une commission sur chaque paiement de leur abonnement. Gratuit, sans engagement.
+- [Centre d’aide](https://kumback.ch/aide/): Créer sa carte, tamponner, envoyer une offre, activer le Tampon, retrouver une carte : les réponses aux questions sur Kumback, avec des images.
+
+## Guides
+
+- [Carte de fidélité digitale : comment ça marche](https://kumback.ch/guides/carte-de-fidelite-digitale/): Un QR code, un prénom, et la carte est dans Apple Wallet ou Google Wallet. Ce que fait le client, ce que fait le commerce, et ce qu’il faut pour commencer.
+- [Carte de fidélité digitale : prix en Suisse en 2026](https://kumback.ch/guides/prix-carte-de-fidelite-digitale/): Nous avons relevé les prix de dix services suisses : de CHF 19.90 à CHF 99 par mois. Ce que le prix ne dit pas, et combien de passages suffisent à le payer.
+- [Carte de fidélité : en carton ou digitale ?](https://kumback.ch/guides/carte-en-carton-ou-digitale/): Le carton marche avec tout le monde. La carte digitale ne se perd pas et prévient vos clients. La comparaison, point par point, et comment changer.
+- [Quelle récompense sur une carte de fidélité ?](https://kumback.ch/guides/quelle-recompense-offrir/): Combien de tampons, quel cadeau, et ce qu’il vous coûte vraiment : huit métiers calculés, et l’étude des deux tampons offerts.
+- [Choisir sa carte de fidélité digitale : 10 questions](https://kumback.ch/guides/choisir-sa-carte-de-fidelite/): Application à installer, prix par client, messages en option, sortie difficile : dix questions à poser à tout service avant de signer, avec nos réponses.
+- [Carte de fidélité et données : la loi suisse (LPD)](https://kumback.ch/guides/carte-de-fidelite-protection-des-donnees/): Ce que la loi suisse demande à un commerce qui tient une carte de fidélité : quoi demander, quoi dire, quand effacer, et quand un message est permis.
+
+## Par métier
+
+- [Carte de fidélité digitale pour café et tea-room](https://kumback.ch/carte-fidelite/cafe/): Une carte à tampons pour votre café, sans application ni carton. Tampon double aux heures creuses, café suspendu, plat du jour. 30 jours gratuits.
+- [Carte de fidélité digitale pour boulangerie](https://kumback.ch/carte-fidelite/boulangerie/): Une carte à tampons qui suit la cadence du matin. Tampon par passage ou selon l’achat, message pour les invendus du soir. 30 jours gratuits.
+- [Carte de fidélité digitale pour restaurant](https://kumback.ch/carte-fidelite/restaurant/): La carte à tampons des repas de midi : plat du jour sur le téléphone, carnets de menus prépayés, avantage pour les bureaux voisins. 30 jours gratuits.
+- [Carte de fidélité digitale pour kebab et fast-food](https://kumback.ch/carte-fidelite/kebab-fast-food/): Une carte à tampons pour votre fast-food : deux secondes au comptoir, un QR code dans les sacs livrés, tampon double les soirs calmes. 30 jours gratuits.
+- [Carte de fidélité digitale pour pizzeria](https://kumback.ch/carte-fidelite/pizzeria/): Une carte de fidélité qui se remplit comme une pizza, part après part, dans le téléphone de vos clients. Sur place et à emporter. 30 jours gratuits.
+- [Carte de fidélité digitale pour salon de coiffure](https://kumback.ch/carte-fidelite/coiffeur/): Une carte à tampons pour votre salon : petit mot après six semaines, message pour les places libres, niveaux Argent et Or. 30 jours gratuits.
+- [Carte de fidélité digitale pour barbier](https://kumback.ch/carte-fidelite/barbier/): Une carte à tampons pour votre barber shop : parrainage entre amis, défi du mois, coupe offerte. Sans application. 30 jours gratuits.
+- [Carte de fidélité digitale pour institut de beauté](https://kumback.ch/carte-fidelite/institut-de-beaute/): Une carte à tampons pour votre institut : forfaits prépayés, cadeau d’anniversaire, récompense au choix. Sans application. 30 jours gratuits.
+- [Carte de fidélité digitale pour onglerie](https://kumback.ch/carte-fidelite/onglerie/): Une carte à tampons pour votre onglerie : rappel après trois semaines, parrainage entre amies, forfaits payés d’avance. Sans application. 30 jours gratuits.
+- [Carte de fidélité digitale pour fleuriste](https://kumback.ch/carte-fidelite/fleuriste/): Une carte à tampons pour votre boutique de fleurs : tampon selon l’achat, messages avant les grandes dates, décor de saison. 30 jours gratuits.
+- [Carte de fidélité digitale pour food truck](https://kumback.ch/carte-fidelite/food-truck/): Une carte à tampons pour votre food truck : vos emplacements de la semaine sur le téléphone des clients, et une caisse qui marche sans réseau.
+- [Carte de 10 cours digitale pour yoga et fitness](https://kumback.ch/carte-fidelite/yoga-et-fitness/): La carte de dix cours dans Apple Wallet et Google Wallet : elle décompte à chaque séance et prévient des places libres. Sans application. 30 jours gratuits.
+
+## Autres langues
+
+- [Deutsch](https://kumback.ch/de/)
+- [Italiano](https://kumback.ch/it/)
+- [English](https://kumback.ch/en/)
