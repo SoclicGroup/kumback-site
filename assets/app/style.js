@@ -408,12 +408,12 @@ function prize(g, S, x, y, r) { if (S.count < S.n) starAt(g, x, y, r, S.c.reward
 /**
  * The strip of a dressed card. c: cardColors(program). k: how many pixels a point has. art: { backdrop, picture }, the photo of the shop under
  * its veil and what its stamps show in colours ({ cv, lay }: see artOf in card-images.js).
- * back: only what lies behind the stamps.
+ * back: only what lies behind the stamps. clear: without the plain colour of the card (see drawStrip in card-images.js).
  */
-export function paintStyled(g, program, count, { c, k = 1, season = null, art = null, back = false }) {
+export function paintStyled(g, program, count, { c, k = 1, season = null, art = null, back = false, clear = false }) {
   const style = program.style ?? {}, n = program.stamps_required, photo = art?.backdrop ?? null, mid = program.mid_stamps && program.mid_reward_text ? program.mid_stamps - 1 : -1;
   const to = style.to ? calmTo(style.to, c.bg, c.fg) : mix(c.bg, c.fg, 0.22), stamp = style.color ?? c.fg, pattern = photo || season ? null : program.pattern;
-  g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.lineCap = "butt"; g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+  g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.lineCap = "butt"; if (!clear) { g.fillStyle = c.bg; g.fillRect(0, 0, W, H); }
   if (photo) g.drawImage(photo, 0, 0, W, H); else if (style.grad) paintGrad(g, style.grad, c.bg, to);
   if (pattern) { const z = [0.7, 1, 1.6][(style.psize ?? 2) - 1]; g.save(); g.scale(z, z); paintPattern(g, pattern, c.fg, W / z, H / z, { force: [0.55, 1, 1.9][(style.pforce ?? 2) - 1], icon: program.stamp_icon }); g.restore(); }
   if (style.frame) paintFrame(g, style.frame, veil(c.fg, 0.62), c.bg);
@@ -421,7 +421,7 @@ export function paintStyled(g, program, count, { c, k = 1, season = null, art = 
   const behind = photo ? "photo" : style.grad ? "grad" : pattern ? "pattern" : null;
   const S = { c, k, n, count, style, stamp, behind, busy: !!pattern, icon: program.stamp_icon, picture: art?.picture ?? null, mids: mid >= 0 ? [mid] : [] }, plan = spotsOf(style.layout, n), fill = PAINT[style.layout];
   const holes = fill ? (["pizza", "agrume", "fleur", "tasse", "chope", "coeur", "goutte"].includes(style.layout) ? [{ x: W / 2, y: H / 2, r: 60 }] : plan.spots.map((s) => ({ x: s.x, y: s.y, r: 26 }))) : plan.spots.map((s) => ({ x: s.x, y: s.y, r: s.d / 2 }));
-  if (season) paintSeason(g, season, c, W, H, holes, `strip:${n}`, !!photo);
+  if (season) paintSeason(g, season, c, W, H, holes, `strip:${n}`, !!photo, clear && !style.grad);
   if (fill) fill(g, S);
   else if (style.layout === "jauge") paintGauge(g, S);
   else {

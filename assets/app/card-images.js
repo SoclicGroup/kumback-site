@@ -1,6 +1,6 @@
 // Draws the Wallet card images in the browser, then sends them to storage:
-// the stamp strip for every count (0 to N) at 3 sizes, the logo, the small icon, a square badge for Google, and what the web pages
-// lay on their own cards (the shop's logo as a stamp, its photo).
+// the stamp strip for every count (0 to N) at 3 sizes, the same on its own background for Google (hero), the logo, the small icon, a square
+// badge for Google, and what the web pages lay on their own cards (the shop's logo as a stamp, its photo).
 import { api, ApiError, cardColors, stampInk, withAlpha } from "./lib.js";
 import { paintSeason } from "./seasons.js";
 import { paintMark, paintPattern, stampMark } from "./stamps.js";
@@ -18,14 +18,15 @@ function canvas(w, h, read = false) {            // read: its pixels are read se
 const blobOf = (c, type = "image/png", quality = undefined) => new Promise((ok, ko) => c.toBlob((b) => (b ? ok(b) : ko(new Error("picture"))), type, quality));
 const png = (c) => blobOf(c);
 
-/** One stamp strip. season: a theme key, to draw the seasonal decoration around the stamps; art: the shop's own pictures (artOf). */
-export function drawStrip(program, count, scale, { season = null, art = null } = {}) {
+/** One stamp strip. season: a theme key, to draw the seasonal decoration around the stamps; art: the shop's own pictures (artOf).
+ *  clear: the plain colour of the card is left out. An iPhone shades the card from top to bottom: painted, the strip would show as a paler band. */
+export function drawStrip(program, count, scale, { season = null, art = null, clear = false } = {}) {
   const [cv, g] = canvas(STRIP.w * scale, STRIP.h * scale);
   g.scale(scale, scale);
   g.imageSmoothingQuality = "high";
   const c = cardColors(program), photo = art?.backdrop ?? null, own = art?.marks ?? null;
-  if (isStyled(program)) { paintStyled(g, program, count, { c, k: scale, season, art }); return cv; }
-  g.fillStyle = c.bg; g.fillRect(0, 0, STRIP.w, STRIP.h);
+  if (isStyled(program)) { paintStyled(g, program, count, { c, k: scale, season, art, clear }); return cv; }
+  if (!clear) { g.fillStyle = c.bg; g.fillRect(0, 0, STRIP.w, STRIP.h); }
   if (photo) g.drawImage(photo, 0, 0, STRIP.w, STRIP.h);
   else if (program.pattern && !season) paintPattern(g, program.pattern, c.fg, STRIP.w, STRIP.h);
   const behind = photo ? "photo" : program.pattern && !season ? "pattern" : null;
@@ -36,7 +37,7 @@ export function drawStrip(program, count, scale, { season = null, art = null } =
   const d = Math.min(cw * 0.74, ch * 0.82, 46), r = d / 2, lw = Math.max(2, d * 0.06);
   const at = (i) => [padX + cw * ((i % cols) + 0.5), padY + ch * (Math.floor(i / cols) + 0.5)];
   // the same decoration on every strip of the card (only the stamps change from one count to the next)
-  if (season) paintSeason(g, season, c, STRIP.w, STRIP.h, Array.from({ length: n }, (_, i) => ({ x: at(i)[0], y: at(i)[1], r })), `strip:${n}`, !!photo);
+  if (season) paintSeason(g, season, c, STRIP.w, STRIP.h, Array.from({ length: n }, (_, i) => ({ x: at(i)[0], y: at(i)[1], r })), `strip:${n}`, !!photo, clear);
   for (let i = 0; i < n; i++) {
     const [x, y] = at(i), on = i < count, goal = i === n - 1 || i === mid;
     if (own) { g.drawImage(own[on ? (goal ? "won" : "on") : goal ? "goal" : "off"], x - r, y - r, d, d); continue; }
@@ -266,25 +267,32 @@ function paletteOf(cv) {
   };
   return { colours, find };
 }
-async function lightPng(cv, palette) {
+/** hole: the colour of the palette that lets the card show through. */
+async function lightPng(cv, palette, hole = -1) {
   const { w, h, p } = pixels(cv), rows = new Uint8Array((w + 1) * h);
   for (let y = 0, i = 0, o = 0; y < h; y++) { o++; for (let x = 0; x < w; x++, i += 4) rows[o++] = palette.find(p[i], p[i + 1], p[i + 2], x, y); }
   const head = new Uint8Array(13), v = new DataView(head.buffer);
   v.setUint32(0, w); v.setUint32(4, h); head.set([8, 3, 0, 0, 0], 8);                    // 8 bits, a palette
   const packed = new Uint8Array(await new Response(new Blob([rows]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
-  return new Blob([Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10), chunk("IHDR", head), chunk("PLTE", Uint8Array.from(palette.colours.flat())), chunk("IDAT", packed), chunk("IEND", new Uint8Array(0))], { type: "image/png" });
+  return new Blob([Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10), chunk("IHDR", head), chunk("PLTE", Uint8Array.from(palette.colours.flat())),
+    ...(hole < 0 ? [] : [chunk("tRNS", new Uint8Array(hole + 1).fill(255).fill(0, hole))]), chunk("IDAT", packed), chunk("IEND", new Uint8Array(0))], { type: "image/png" });
 }
-/** Every strip of a card, as files. */
+/** Every strip of a card, as files: for the iPhone without the plain colour of the card, for Google with it (hero). */
 export async function stripFiles(program, options) {
-  const n = program.stamps_required, files = [];
+  const n = program.stamps_required, files = [], bg = rgbOf(cardColors(program).bg);
   // a photo, a glow or a soft light weighs too much as it is: its colours are counted on two of its strips, half full and full
   let palette = null;
   if ("CompressionStream" in globalThis && (options.art?.backdrop || (await png(drawStrip(program, Math.ceil(n / 2), 3, options))).size > 150_000)) {
     const [both, g] = canvas(STRIP.w, STRIP.h * 2); [Math.ceil(n / 2), n].forEach((i, k) => g.drawImage(drawStrip(program, i, 1, options), 0, k * STRIP.h)); palette = paletteOf(both);
   }
-  for (let i = 0; i <= n; i++) for (const [suffix, s] of SCALES) {
-    const cv = drawStrip(program, i, s, options);
-    files.push({ name: `strip-${i}${suffix}.png`, blob: palette ? await lightPng(cv, palette) : await png(cv) });
+  const hole = !palette || options.art?.backdrop ? -1 : palette.colours.findIndex((q) => q.every((v, k) => v === bg[k]));
+  const add = async (name, i, s, clear) => {
+    const cv = drawStrip(program, i, s, { ...options, clear: clear && !palette });
+    files.push({ name, blob: palette ? await lightPng(cv, palette, clear ? hole : -1) : await png(cv) });
+  };
+  for (let i = 0; i <= n; i++) {
+    for (const [suffix, s] of SCALES) await add(`strip-${i}${suffix}.png`, i, s, true);
+    await add(`hero-${i}.png`, i, 3, false);
   }
   return files;
 }

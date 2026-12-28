@@ -200,8 +200,8 @@ const alphaOf = (m, part, sc) => part.role === "cut" || (part.role === "second" 
   : part.role === "shine" ? 0.5 : m.accent ? 1 : sc.textureAlpha;
 
 /** Draws the decoration on a canvas (the Wallet strips), under the stamps. photo: the shop has its own behind them; it stays visible,
- *  with only the coloured motifs on it. */
-export function paintSeason(g, key, colors, w, h, holes, seed, photo = false) {
+ *  with only the coloured motifs on it. clear: the canvas has nothing behind (see drawStrip in card-images.js). */
+export function paintSeason(g, key, colors, w, h, holes, seed, photo = false, clear = false) {
   const sc = seasonColors(key, colors), L = seasonLayout(key, w, h, holes, seed);
   const paths = new Map();
   const path = (d) => paths.get(d) ?? paths.set(d, new Path2D(d)).get(d);
@@ -228,9 +228,9 @@ export function paintSeason(g, key, colors, w, h, holes, seed, photo = false) {
   g.clip(clip, "evenodd");
   L.texture.forEach(motif);
   g.restore();
-  // each accent on a clear patch of the card's colour
+  // each accent on a patch of the card's colour; when that colour is left out (clear), the texture under it is rubbed out
   for (const m of L.accents) {
-    g.save(); g.globalAlpha = 1; g.fillStyle = sc.bg;
+    g.save(); g.globalAlpha = 1; g.fillStyle = sc.bg; if (clear) g.globalCompositeOperation = "destination-out";
     g.beginPath(); g.arc(m.x, m.y, m.r + 3.5, 0, Math.PI * 2); g.fill(); g.restore();
     motif(m);
   }

@@ -31,7 +31,12 @@ export function useArt(d, logo, photo) {
   }, [behind, own, behind && d.photo_y, patternOf(d), d.background_color, d.foreground_color, styled, d.style?.art, d.style?.layout]);
   return styled ? { ...urls, art: urls.art ?? NOTHING, strip_url: null, season_strip_url: null } : urls;
 }
-/** The name of the shop written by a hand (style.hand), which stands for its logo: { canvas, letter, url, mark }, or null. */
+/** The name of the shop written by a hand, which stands for its logo: { canvas, letter, url, mark }. */
+export async function writeName(name, hand, color) {
+  const [canvas, letter] = await Promise.all([wordmark(name, hand, color), letterMark(name, hand, color)]);
+  return { canvas, letter, url: canvas.toDataURL("image/png"), mark: letter.toDataURL("image/png") };
+}
+/** The same for a card being drawn (style.hand), or null. While the next one is written, the one before stays: only for the eye, never to be saved. */
 export function useHand(name, hand, color) {
   const [made, setMade] = useState(null);
   useEffect(() => {
@@ -39,8 +44,8 @@ export function useHand(name, hand, color) {
     let on = true;
     const later = setTimeout(async () => {
       try {
-        const [canvas, letter] = await Promise.all([wordmark(name, hand, color), letterMark(name, hand, color)]);
-        if (on) setMade({ canvas, letter, url: canvas.toDataURL("image/png"), mark: letter.toDataURL("image/png") });
+        const next = await writeName(name, hand, color);
+        if (on) setMade(next);
       } catch { /* no connection: the name as usual */ }
     }, made ? 120 : 0);
     return () => { on = false; clearTimeout(later); };

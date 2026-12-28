@@ -469,7 +469,7 @@ const DRAWN = ["background_color", "foreground_color", "accent_color", "stamps_r
 function Strip({ program, count, popLast }) {
   const [lost, setLost] = useState(false);                     // the picture did not come (a till without a connection): it is drawn here
   const at = Math.min(count, program.stamps_required), from = lost ? null : program.season ? program.season_strip_url : program.strip_url, sharp = devicePixelRatio > 2 ? 3 : 2;
-  const one = (i, look) => (from ? html`<img key=${i} class=${look} src=${`${from}/strip-${i}@${sharp}x.png`} alt="" onError=${() => setLost(true)} />` : html`<${Drawn} key=${i} look=${look} program=${program} count=${i} scale=${program.scale ?? (program.small ? 1.5 : sharp)} />`);
+  const one = (i, look) => (from ? html`<img key=${i} class=${look} src=${`${from}/strip-${i}@${sharp}x.png`} style=${`background:${program.background_color}`} alt="" onError=${() => setLost(true)} />` : html`<${Drawn} key=${i} look=${look} program=${program} count=${i} scale=${program.scale ?? (program.small ? 1.5 : sharp)} />`);
   return html`<div class="strip" role="img" aria-label=${t("{a} tampons sur {b}", { a: count, b: program.stamps_required })}>${popLast && at ? one(at - 1, "") : null}${one(at, popLast && at ? "fresh" : "")}</div>`;
 }
 function Drawn({ program, count, look, scale }) {
