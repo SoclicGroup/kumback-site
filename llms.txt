@@ -23,7 +23,7 @@
 ## Guides
 
 - [Carte de fidélité digitale : comment ça marche](https://kumback.ch/guides/carte-de-fidelite-digitale/): Un QR code, un prénom, et la carte est dans Apple Wallet ou Google Wallet. Ce que fait le client, ce que fait le commerce, et ce qu’il faut pour commencer.
-- [Carte de fidélité digitale : prix en Suisse en 2026](https://kumback.ch/guides/prix-carte-de-fidelite-digitale/): Nous avons relevé les prix de dix services suisses : de CHF 19.90 à CHF 99 par mois. Ce que le prix ne dit pas, et combien de passages suffisent à le payer.
+- [Carte de fidélité digitale : prix en Suisse en 2027](https://kumback.ch/guides/prix-carte-de-fidelite-digitale/): Nous avons relevé les prix de dix services suisses : de CHF 19.90 à CHF 99 par mois. Ce que le prix ne dit pas, et combien de passages suffisent à le payer.
 - [Carte de fidélité : en carton ou digitale ?](https://kumback.ch/guides/carte-en-carton-ou-digitale/): Le carton marche avec tout le monde. La carte digitale ne se perd pas et prévient vos clients. La comparaison, point par point, et comment changer.
 - [Quelle récompense sur une carte de fidélité ?](https://kumback.ch/guides/quelle-recompense-offrir/): Combien de tampons, quel cadeau, et ce qu’il vous coûte vraiment : huit métiers calculés, et l’étude des deux tampons offerts.
 - [Choisir sa carte de fidélité digitale : 10 questions](https://kumback.ch/guides/choisir-sa-carte-de-fidelite/): Application à installer, prix par client, messages en option, sortie difficile : dix questions à poser à tout service avant de signer, avec nos réponses.
